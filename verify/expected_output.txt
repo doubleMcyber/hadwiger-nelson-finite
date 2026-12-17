@@ -1,0 +1,62 @@
+== Main checkers: claimed bound and bound + 1
+[1] python3 -B verify_edge.py --edges 262370
+      largest certified edge budget 262370
+      upper coefficient in units of 10^-15 (rounded up) 3811401426
+      maximal cell (millionths) 11080 11085
+      negative controls rejected 262371 300000
+      PASS 262370
+    ok: passed
+[2] python3 -B verify_edge.py --edges 262371
+      largest certified edge budget 262370
+      upper coefficient in units of 10^-15 (rounded up) 3811401426
+      maximal cell (millionths) 11080 11085
+      negative controls rejected 262371 300000
+      REJECT: certificate insufficient for requested edge count
+    ok: failed as required (exit 1)
+[3] python3 -B verify_blend.py --edges 330103
+      ceiling at mesh 10^-15: 3029356760 gap cell: (141000, 1000000) in millionths; last accepted: 330103
+      accepted: 330103
+    ok: passed
+[4] python3 -B verify_blend.py --edges 330104
+      ceiling at mesh 10^-15: 3029356760 gap cell: (141000, 1000000) in millionths; last accepted: 330103
+      rejected: target exceeds the strict budget
+    ok: failed as required (exit 1)
+[5] python3 -B verify_vertex.py --vertices 10824
+      n 10824 m ceiling 410044 gap cell 19240 19245 upper cost units 10^-15 vertex 43747179845 edge 1283774822 total 999923637660630
+      accepted: 10824
+    ok: passed
+[6] python3 -B verify_vertex.py --vertices 10825
+      n 10825 m ceiling 410096 gap cell 19240 19245 upper cost units 10^-15 vertex 43747179845 edge 1283774822 total 1000034141131208
+      rejected: target exceeds strict budget
+    ok: failed as required (exit 1)
+
+== Independent recomputations
+[7] python3 -B independent_a.py
+      Independent grid 11080 11085 ceiling 1e-15 3811401426 strict budget 262370
+      All 4800 outer sums agree. All central cells enclose the finer upper estimates.
+    ok: passed
+[8] python3 -B independent_b.py
+      max seam upper, max full sector upper width (units 1e-12) 971419809001 384422036907
+      cells 9481 last finite maximum and interval (Fraction(3483182706346676559864937971697836040746705821, 1149872839732092719696044921875000000000000000000000), 127400, 127425)
+      maximum 465396313794304591708562718686348664929/153628757103723266601562500000000000000000000 141000 1000000 upward rounded 3029356760
+      margin at 330000 1599118386758377924560094450164685781/5120958570124108886718750000000000000000
+    ok: passed
+[9] python3 -B independent_c.py
+      axis 1845600 seam up 970967464215 max span 384423012418 depth endpoint up -6193602344 in units 1e-12
+      axis 1846150 seam up 971125611608 max span 384423012418 depth endpoint up -6035454951 in units 1e-12
+      cells 8241 peak 19240 19245 rounded vertex 43747179845 edge 1283774822
+      n 10824 max m 410044 total up 999923637660630 using rounded inputs 999923637754448
+      n 10825 max m 410096 total up 1000034141131208 using rounded inputs 1000034141225037
+    ok: passed
+
+== Negative controls (altered constants)
+[10] verify_edge.py with the lower bound 3.14159 for pi replaced by 3.14160
+      ArithmeticError: pi
+    ok: failed as required (exit 1)
+[11] verify_blend.py with M = 0.00795 replaced by 0.00700 (no longer a majorant)
+      ArithmeticError: central maxima
+    ok: failed as required (exit 1)
+[12] verify_vertex.py with the crossing constant 266/9 replaced by 267/9
+      rejected: target exceeds strict budget
+    ok: failed as required (exit 1)
+All 12 cases behaved as expected.
