@@ -105,7 +105,7 @@ A rejection at bound + 1 only means that the certificate is exhausted. It says n
 
 [8] A. D. N. J. de Grey and J. Parts, On lower bounds of the order of k-chromatic unit distance graphs, arXiv:2303.14714 (2023).
 
-[9] M. J. H. Heule and P. Przybocki, arXiv:2611.28518 (21 November 2026). https://arxiv.org/abs/2611.28518
+[9] M. J. H. Heule and P. Przybocki, From two heptagrams to a 449-vertex 5-chromatic unit-distance graph, arXiv:2611.28518 (21 November 2026). https://arxiv.org/abs/2611.28518
 
 [10] Hadwiger–Nelson Quantitative Extraction Collaboration, manuscript, 8 December 2026. https://github.com/elliotglazer/hadwiger-nelson-tree3/blob/main/manuscript/main.pdf
 
